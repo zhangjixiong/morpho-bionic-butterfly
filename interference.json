@@ -1,0 +1,11 @@
+{
+  "parts": 65,
+  "unfiltered_pairs": 2080,
+  "samples": 721,
+  "phase_step_deg": 0.5,
+  "narrow_phase_pairs": 7957,
+  "gear_min_gap_mm": 0.07081900481990198,
+  "gear_min_phase_deg": 332.5,
+  "interference_candidates": {},
+  "tol_area_mm2": 1e-06
+}

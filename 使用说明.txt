@@ -1,0 +1,26 @@
+MORPHO 01  /  机械蝴蝶
+======================
+这是运动学概念模型，不是比赛原型的逆向复刻或飞行测试。设计灵感出处：华中农业大学工学院 2026-07-26 报道 https://cet.hzau.edu.cn/info/1041/12025.htm 。未使用报道的图片或原模型，也没有直接照搬原项目的参数。
+
+先看 MORPHO_01_XHS.mp4：40 秒竖屏讲解、原创合成配乐。15 秒看四连杆，20 秒看齿轮，24 秒看翼角曲线，31 秒看时间差。
+MORPHO_01_clean.mp4：12 秒横屏无字、无音乐。前 4 秒原速，中间特写 1/3 倍速，后 4 秒半速。
+cover.png 是 3:4 发布封面；hero / drive / exploded 分别为整机、传动和爆炸视图，preview.webp 为成片的三个节选。
+MORPHO_01.blend：用 Blender 5.2 打开，鼠标放在视图中按空格。120 帧，30 fps，真实设定速度共 6 个周期。可隐藏 Foil_left / Foil_right 看内部；摄像机 A 看整机，B 看传动。动画为运动学逐帧烘焙，不含竖屏剪辑、字幕或音乐。翼面纹理已内嵌。
+MORPHO_01.step：mm，静态孔轴和齿形为多段线近似的 65 个具名 B-rep 实体，不含动画、装配配合、纹理或加工公差。不作投产依据。
+cycle.csv：0.5° 步长，0°、360° 为同一姿态。两翼仰角均以各自向外水平为零、向上为正；两翼绕全局轴旋向相反。正视投影横轴 X，竖轴 Z，厚度方向 Y。
+metrics.json / interference.json / step_check.json / media_check.json：数值、穿透筛查、STEP 回读、成片解码检查。分析报告在同级 pdf 文件夹。
+
+设计边界：理想铰接与等比反转约束，不是动力学接触。固定装配关系为刚体组，不模拟紧固件预紧、齿隙反转、扭矩、柔性或气流。厚度分层筛查使用同一份模型轮廓与翼面外包络；接触面不作穿透，面积阈值 1e-6 mm²；采样间隙不代表公差保证。爆炸视图用分组位移呈现，不作为装配工艺。视频金属倒角、表面花纹为渲染效果。
+
+复算（Windows / Python 3.12；从项目文件夹操作）
+原电脑：上两级目录 work/run_morpho.ps1 指向随附运行时和项目级依赖。也可自行建立 Python 环境，用 src/requirements.txt 中的库。
+python src/kin.py              机构定义、解析运动学与 CSV
+python src/clearance.py        轮廓、厚度及翼面包络筛查
+python src/step_export.py      STEP 输出及回读，使用 Open CASCADE
+python src/foil.py             生成翼纹（已附贴图）
+python src/edit.py stills movie clean   离屏渲染、字幕、配乐和成片；需要 OpenGL 3.3 和 Windows 字体
+python src/qa.py               逐帧解码成片，导出预览
+python src/to_blend.py         为 Blender 导出网格到 ../../tmp/morpho
+blender -b --factory-startup --python src/blender_scene.py
+python src/analysis_pdf.py     生成本版校核报告，写入 ../pdf
+改尺寸从 src/kin.py 开始。几何和动力参数必须重新检查，片内文案、镜头取景和报告中的说明是针对本版撰写，变更参数后需要重新编辑。
