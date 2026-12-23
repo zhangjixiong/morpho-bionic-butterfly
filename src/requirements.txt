@@ -1,0 +1,11 @@
+numpy==2.3.5
+shapely==2.2.0
+moderngl==5.13.0
+glcontext==3.3.0
+mapbox-earcut==2.1.0
+imageio-ffmpeg==0.8.2
+cadquery-ocp-novtk==8.0.1.1.0
+Pillow==13.0.0
+reportlab==4.4.10
+pypdf==6.21.4
+pypdfium2==5.15.2
